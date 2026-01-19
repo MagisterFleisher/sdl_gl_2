@@ -35,7 +35,6 @@ struct WindowBasics {
 void
 randomBackgroundColor(struct WindowBasics *basics) {
     assert(NULL != basics);
-    srand(time(NULL));
     basics->background_color.red = (rand() % 256) / 256.0;
     basics->background_color.green =  (rand() % 256) / 256.0;
     basics->background_color.blue = (rand() % 256) / 256.0;
@@ -123,6 +122,9 @@ programLoop(void) {
                     }
                     case SDLK_SPACE : {
                         (void) fprintf(stderr, "SPACE\n");
+                        basics.background_color.red = 0;
+                        basics.background_color.green = 0;
+                        basics.background_color.blue = 0;
                         randomBackgroundColor(&basics);
                         (void) fprintf(stderr, "RED: %f\tGREEN: %f\tBLUE: %f\n", basics.background_color.red, basics.background_color.green, basics.background_color.blue);
                         break;
@@ -154,8 +156,9 @@ programLoop(void) {
     return error;
 }
 
-int main (int argument_count, char **argument_vector) {
+int main (void) {
     error_t error = 0;
+    srand(time(NULL));
     error = programLoop();
     return error;
 }
